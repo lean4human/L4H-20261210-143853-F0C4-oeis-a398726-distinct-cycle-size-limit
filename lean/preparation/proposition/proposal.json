@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a nonnegative integer $n$, let $S_n$ be the set of permutations of $[n]=\\{1,\\ldots,n\\}$. For $\\sigma\\in S_n$, let $L(\\sigma)$ be the set of lengths of its disjoint cycles, including length $1$ when $\\sigma$ has a fixed point.",
+      "id": "permutations-and-cycle-lengths",
+      "lean_fragment": "noncomputable def oeisA398726DistinctCycleSizes {n : ℕ}\n    (σ : Equiv.Perm (Fin n)) : Finset ℕ :=\n  σ.partition.parts.toFinset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\sum_{\\sigma\\in S_n}\\sum_{k\\in L(\\sigma)} k.$$\n\nEach length present in a permutation contributes its length once.",
+      "id": "sum-of-distinct-lengths",
+      "lean_fragment": "noncomputable def oeisA398726CycleSizeSum (n : ℕ) : ℕ :=\n  ∑ σ : Equiv.Perm (Fin n), ∑ k ∈ oeisA398726DistinctCycleSizes σ, k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $[0]=\\varnothing$, so the empty permutation contributes $0$ and $a(0)=0$.",
+      "id": "empty-permutation",
+      "lean_fragment": "noncomputable def oeisA398726DistinctCycleSizes {n : ℕ}\n    (σ : Equiv.Perm (Fin n)) : Finset ℕ :=\n  σ.partition.parts.toFinset\n\n/-- The sum of distinct cycle lengths across all permutations of the n-element set. -/\nnoncomputable def oeisA398726CycleSizeSum (n : ℕ) : ℕ :=\n  ∑ σ : Equiv.Perm (Fin n), ∑ k ∈ oeisA398726DistinctCycleSizes σ, k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real ratio in the limit is taken for $n\\ge 1$.",
+      "id": "real-normalization-on-positive-indices",
+      "lean_fragment": "(fun n : ℕ => (oeisA398726CycleSizeSum n : ℝ) /\n      ((n : ℝ) * (Nat.factorial n : ℝ)))\n    Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove Kotesovec’s conjecture that $a(n)\\sim n\\,n!$ as $n\\to\\infty$, or equivalently\n\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{n\\,n!}=1.$$",
+      "id": "asymptotic-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun n : ℕ => (oeisA398726CycleSizeSum n : ℝ) /\n      ((n : ℝ) * (Nat.factorial n : ℝ)))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e465119e2d8945d2edbcafb8c1e38015f9b1cd5d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines this exact weighted sum for every natural index and expresses the conjecture as a real limit along the natural numbers. The limit is one after division by n times n factorial.",
+      "credit": "Alois P. Heinz entered OEIS A398726 on August 8, 2026. Vaclav Kotesovec posed the asymptotic conjecture in its FORMULA section on August 14, 2026. TrureTuring later proved the full limit in DistinctCycleSizeLimit.result at revision 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+      "motivation": "The sequence measures the total size of the cycle lengths present in permutations of a labeled set. It records a length once in each permutation, even when more than one cycle has that length.",
+      "statement": "For a nonnegative integer $n$, let $S_n$ be the set of permutations of $[n]=\\{1,\\ldots,n\\}$. For $\\sigma\\in S_n$, let $L(\\sigma)$ be the set of lengths of its disjoint cycles, including length $1$ when $\\sigma$ has a fixed point. Define\n\n$$a(n)=\\sum_{\\sigma\\in S_n}\\sum_{k\\in L(\\sigma)} k.$$\n\nEach length present in a permutation contributes its length once. Prove or disprove Kotesovec’s conjecture that $a(n)\\sim n\\,n!$ as $n\\to\\infty$, or equivalently\n\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{n\\,n!}=1.$$",
+      "title": "Kotesovec’s asymptotic conjecture for distinct cycle lengths of permutations (OEIS A398726)"
+    },
+    "zh": {
+      "contribution": "Lean 对所有自然数指标定义这个加权总和，并在实数中表述渐近猜想。总和除以指标与其阶乘的乘积，所得比值趋于一。",
+      "credit": "Alois P. Heinz 于 2026 年 8 月 8 日登记 OEIS A398726。Vaclav Kotesovec 于 2026 年 8 月 14 日在 FORMULA 栏提出该猜想。TrureTuring 在固定提交 5c944556f920f3b2806b458e82866ad0544e7b5b 的 DistinctCycleSizeLimit.result 中证明了完整极限。",
+      "motivation": "这个数列把每个排列中出现的不同环长按其长度求和，再对给定标号集合上的所有排列求和。同一排列中的多条等长环只贡献一次该环长。",
+      "statement": "对非负整数 $n$，令 $S_n$ 为 $[n]=\\{1,\\ldots,n\\}$ 上所有排列的集合。对 $\\sigma\\in S_n$，令 $L(\\sigma)$ 为其不交环分解中出现的环长所成的集合。若 $\\sigma$ 有不动点，则 $1\\in L(\\sigma)$。定义\n\n$$a(n)=\\sum_{\\sigma\\in S_n}\\sum_{k\\in L(\\sigma)} k.$$\n\n对每个排列，每种出现的环长只按其长度计入一次。证明或否证 Kotesovec 的猜想，即当 $n\\to\\infty$ 时 $a(n)\\sim n\\,n!$，等价地\n\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{n\\,n!}=1.$$",
+      "title": "Kotesovec 关于排列的不同环长之和的渐近猜想（OEIS A398726）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-143853-F0C4-oeis-a398726-distinct-cycle-size-limit",
+  "review_scope": {
+    "boundary_cases": "At index zero the unique permutation has no cycles and contributes zero. At index one the unique fixed point contributes one. The ordinary normalized ratio uses positive indices, and changing its value at zero leaves atTop convergence invariant.",
+    "correspondence": {
+      "conclusion": "The frozen proposition is convergence to the real number one of the total weighted sum divided by n times n factorial as the natural index tends to infinity.",
+      "correspondence": "The weighted sum is computed in the natural numbers before casting the numerator and denominator factors to the reals. The real Tendsto from atTop to nhds one is the quotient formulation of the source asymptotic.",
+      "definitions": "The ordered finite type Fin n represents the labels 1 through n by shifting each label up by one. The partition of a permutation records all its cycle lengths, and parts.toFinset retains the distinct numerical values.",
+      "hypotheses": "The statement concerns every nonnegative size and sums over all permutations of that size. The ordinary real ratio is used at positive indices, which constitute a tail of the natural numbers.",
+      "reviewer": "site-review-AY7TARK7uNo-FlJXprm0odi9WSZrJ__RLGMPQ3tv4S0",
+      "scope": "The conjecture covers the full sequence A398726. The neighboring finite counting identity, parity identity, worked example and cross-references provide context. The subsequent fixed TrureTuring declaration concerns the entire limit.",
+      "source_statement": "OEIS A398726 FORMULA gives Kotesovec’s dated conjecture “Conjecture: a(n) ~ n * n!.” The sequence name and the example at index three determine the statistic used in that line."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses finite permutations, their full cycle partitions, finite sums, factorial and filter convergence. The separately cited proof has the same two statistic definitions and adds no hypothesis to the limit.",
+    "domains": "The index and the cycle lengths are natural numbers. The outer finite sum ranges over every element of Equiv.Perm (Fin n), and the normalized ratio belongs to the real numbers.",
+    "nonvacuity": "The identity permutation exists at every size and the natural atTop filter has an infinite positive tail. The source example at index three explicitly exhibits both repeated and differing cycle lengths.",
+    "preparer": "site-publication-e465119e2d8945d2edbcafb8c1e38015f9b1cd5d",
+    "reviewer": "site-review-AY7TARK7uNo-FlJXprm0odi9WSZrJ__RLGMPQ3tv4S0",
+    "source_sha256": "741c9076290cd9d3c64c937c1c907ffc0bd60096bab40af3fa11182a9c23840b",
+    "target_digest": "627c897b71beee662eb0db0a2d873cc0736e950981e3f8dac94df5f527f2e18a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vaclav Kotesovec"
+    ],
+    "locator": "A398726, FORMULA, the line “Conjecture: a(n) ~ n * n!.” signed by Vaclav Kotesovec and dated August 14, 2026. The sequence name, OFFSET and EXAMPLE specify the statistic.",
+    "path": "README.md",
+    "prior_credit": "Alois P. Heinz contributed the sequence. Vaclav Kotesovec posed the asymptotic conjecture. TrureTuring proves the full limit in D5.S0.Asymptotics.WeightedProbability.DistinctCycleSizeLimit.result at 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+    "revision": "e465119e2d8945d2edbcafb8c1e38015f9b1cd5d",
+    "sha256": "741c9076290cd9d3c64c937c1c907ffc0bd60096bab40af3fa11182a9c23840b"
+  },
+  "source_digest": "741c9076290cd9d3c64c937c1c907ffc0bd60096bab40af3fa11182a9c23840b",
+  "sources": {
+    "README.md": {
+      "sha256": "741c9076290cd9d3c64c937c1c907ffc0bd60096bab40af3fa11182a9c23840b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset Filter\n\n/-- The cycle lengths present in a permutation, including length one for fixed points. -/\nnoncomputable def oeisA398726DistinctCycleSizes {n : ℕ}\n    (σ : Equiv.Perm (Fin n)) : Finset ℕ :=\n  σ.partition.parts.toFinset\n\n/-- The sum of distinct cycle lengths across all permutations of the n-element set. -/\nnoncomputable def oeisA398726CycleSizeSum (n : ℕ) : ℕ :=\n  ∑ σ : Equiv.Perm (Fin n), ∑ k ∈ oeisA398726DistinctCycleSizes σ, k\n\n/-- The asymptotic conjecture in OEIS A398726. -/\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun n : ℕ => (oeisA398726CycleSizeSum n : ℝ) /\n      ((n : ℝ) * (Nat.factorial n : ℝ)))\n    Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "627c897b71beee662eb0db0a2d873cc0736e950981e3f8dac94df5f527f2e18a"
+  },
+  "target_id": "proposition"
+}

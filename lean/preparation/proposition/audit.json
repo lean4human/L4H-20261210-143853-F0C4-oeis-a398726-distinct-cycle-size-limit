@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin zero is empty and its unique permutation has no cycle parts. In size one the identity has exactly the singleton part one.",
+      "clause": "permutations-and-cycle-lengths",
+      "conclusion": "For each permutation the returned Finset contains exactly the lengths of its disjoint cycles, so its elements coincide with the defined set L.",
+      "definitions": "Relabel i in Fin n by i + 1 to obtain the labels of [n]. The full partition records disjoint cycle lengths including singleton parts, and toFinset discards repeats.",
+      "dependencies": "This definition relies on Mathlib’s permutation partition and the conversion from its multiset of parts to a finite set.",
+      "hypotheses": "Every bijection of the labeled finite set is admitted. A fixed point is precisely a singleton orbit and contributes the numerical part one to the partition.",
+      "nonvacuity": "The identity exists for every size. The index-three example distinguishes the identity with three singleton cycles from a permutation with lengths one and two.",
+      "quantifiers": "The implicit natural parameter n applies to every permutation of Fin n. The outer sum in the following definition traverses the entire permutation type.",
+      "scope_and_credit": "A398726 names the distinct cycle sizes over all permutations. Heinz’s worked example gives one for the identity, confirming both fixed-point inclusion and deduplication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty length set sums to zero. Three singleton cycles in the identity on three labels yield a single contribution of one.",
+      "clause": "sum-of-distinct-lengths",
+      "conclusion": "The Lean double sum is the total a(n) in the frozen README, with one contribution equal to each present length per permutation.",
+      "definitions": "The summand is the natural number k itself. The preceding definition has already taken the finite set of distinct numerical lengths.",
+      "dependencies": "The sum uses Mathlib’s finite indexing over Equiv.Perm (Fin n) and oeisA398726DistinctCycleSizes for the inner domain.",
+      "hypotheses": "For each natural size, the permutation domain and each length set are finite. No multiplicity or probability datum appears among the inputs.",
+      "nonvacuity": "The source lists all six permutations at n equal to three. Their weights give two times three, three times three and one, for a total of sixteen.",
+      "quantifiers": "The outer big sum is indexed by all equivalences of Fin n with itself. The inner sum traverses every member k of the associated finite set.",
+      "scope_and_credit": "The sequence name and EXAMPLE fix the weighted statistic. The finite presence-count identity at FORMULA line 234 uses that same weight k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence entry begins at index zero and prints zero as its first term. This value belongs to the statistic before normalization.",
+      "clause": "empty-permutation",
+      "conclusion": "The inner sum on the empty length set is zero, so summing over the singleton domain of empty permutations gives a(0) equal to zero.",
+      "definitions": "The unique bijection on Fin zero has an empty partition of cycle lengths and hence an empty finite set of distinct lengths.",
+      "dependencies": "The check uses the zero-size permutation partition and the neutral element of the finite sum. The limit uses eventual positive indices.",
+      "hypotheses": "The README adopts the empty-set convention for zero labels. The Lean definitions already accept zero as a natural size.",
+      "nonvacuity": "The finite permutation domain at zero is a singleton. The empty inner sum therefore gives the asserted zero contribution directly.",
+      "quantifiers": "The definitions take all natural n, including zero. At zero there is one permutation of the empty labeled set.",
+      "scope_and_credit": "The OEIS OFFSET and first term confirm the zero convention. The frozen definitions realize it without a separate premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the real expression uses Lean’s totalized division. At one the denominator equals one and the statistic also equals one.",
+      "clause": "real-normalization-on-positive-indices",
+      "conclusion": "On those indices the Lean function agrees with the ordinary real ratio in the README. Its value at zero is irrelevant to eventual convergence.",
+      "definitions": "The numerator is the real cast of a natural sum. The denominator multiplies the real casts of n and Nat.factorial n.",
+      "dependencies": "This correspondence uses natural factorial positivity, casts into the reals and eventual positivity in the natural atTop filter.",
+      "hypotheses": "For each index at least one both denominator factors are strictly positive. Positivity holds along a tail of the index set.",
+      "nonvacuity": "Every natural lower bound has a larger positive index, so the positive-index normalization is evaluated along an unbounded tail.",
+      "quantifiers": "The function is indexed by all natural numbers and the convergence filter is atTop. The indices at least one hold eventually in this filter.",
+      "scope_and_credit": "The real quotient restates Kotesovec’s n times n factorial comparison on its positive tail and introduces no extra restriction on the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the target function is total in Lean. Its finite initial segment has no effect on the natural atTop limit.",
+      "clause": "asymptotic-limit",
+      "conclusion": "The target is the positive assertion that the quotient tends to one, which gives the proof direction for the subsequent fixed TrureTuring theorem.",
+      "definitions": "The sequence inside Tendsto is the real normalization of the exact weighted statistic. The filter nhds (1 : ℝ) represents the limit value one.",
+      "dependencies": "The target uses the two frozen statistic definitions and Mathlib’s Filter.Tendsto. The cited theorem has the same expression after unfolding the local and upstream definitions.",
+      "hypotheses": "The proposition has no auxiliary parameters or premises. Eventual positivity of the comparison sequence gives the usual quotient characterization of asymptotic equivalence.",
+      "nonvacuity": "The comparison n times n factorial is positive at every positive size, and atTop tests the quotient across arbitrarily large sizes.",
+      "quantifiers": "Natural indices run to atTop with no restriction on a subsequence. The target asks for convergence in every neighborhood of the real number one.",
+      "scope_and_credit": "Vaclav Kotesovec posed the full limit in FORMULA on August 14, 2026. TrureTuring’s fixed result later establishes that same unconditional limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "287f38143c8bfd19fef2684e1d38034599d6c421ef0a98e73fb14413c7cd42f8",
+  "repository": "lean4human/L4H-20261210-143853-F0C4-oeis-a398726-distinct-cycle-size-limit",
+  "reviewer_operation": "site-review-AY7TARK7uNo-FlJXprm0odi9WSZrJ__RLGMPQ3tv4S0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A398726 sequence name at line 131, initial values at line 148, OFFSET at line 184 and EXAMPLE at line 254 fix the statistic and its starting index. The example contributes one from the identity on three points, three from each transposition and three from each three-cycle, totaling sixteen. The signed FORMULA conjecture at line 238 asks for the full asymptotic. Its adjacent lines 234 and 236 present finite identities. The archive’s issue #8059 transcription gives the same one limit and the same definitions. The frozen README and Target.lean preserve the full domain, weighted distinct lengths, empty convention and the real limit. The pinned DistinctCycleSizeLimit.result is a later positive proof of that exact statement.",
+  "source_digest": "741c9076290cd9d3c64c937c1c907ffc0bd60096bab40af3fa11182a9c23840b",
+  "target_id": "proposition"
+}
