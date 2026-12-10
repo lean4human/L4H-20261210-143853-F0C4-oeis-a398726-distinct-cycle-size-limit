@@ -24,6 +24,30 @@
           "value": "从 $[n]$ 上的排列中均匀随机选取一个，其不同环长之和的期望渐近等价于 $n$。"
         }
       },
+      "review": {
+        "boundary_cases": "At index zero the unique permutation has no cycles and contributes zero. At index one the unique fixed point contributes one. The ordinary normalized ratio uses positive indices, and changing its value at zero leaves atTop convergence invariant.",
+        "correspondence": {
+          "conclusion": "The frozen proposition is convergence to the real number one of the total weighted sum divided by n times n factorial as the natural index tends to infinity.",
+          "correspondence": "The weighted sum is computed in the natural numbers before casting the numerator and denominator factors to the reals. The real Tendsto from atTop to nhds one is the quotient formulation of the source asymptotic.",
+          "definitions": "The ordered finite type Fin n represents the labels 1 through n by shifting each label up by one. The partition of a permutation records all its cycle lengths, and parts.toFinset retains the distinct numerical values.",
+          "hypotheses": "The statement concerns every nonnegative size and sums over all permutations of that size. The ordinary real ratio is used at positive indices, which constitute a tail of the natural numbers.",
+          "reviewer": "site-review-AY7TARK7uNo-FlJXprm0odi9WSZrJ__RLGMPQ3tv4S0",
+          "scope": "The conjecture covers the full sequence A398726. The neighboring finite counting identity, parity identity, worked example and cross-references provide context. The subsequent fixed TrureTuring declaration concerns the entire limit.",
+          "source_statement": "OEIS A398726 FORMULA gives Kotesovec’s dated conjecture “Conjecture: a(n) ~ n * n!.” The sequence name and the example at index three determine the statistic used in that line."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses finite permutations, their full cycle partitions, finite sums, factorial and filter convergence. The separately cited proof has the same two statistic definitions and adds no hypothesis to the limit.",
+        "domains": "The index and the cycle lengths are natural numbers. The outer finite sum ranges over every element of Equiv.Perm (Fin n), and the normalized ratio belongs to the real numbers.",
+        "evidence": {
+          "audit_sha256": "1abfb70491660a0664ff8e16528f4beaf96e7695b45cdc5ac1110b01dc9fd4d9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "287f38143c8bfd19fef2684e1d38034599d6c421ef0a98e73fb14413c7cd42f8"
+        },
+        "nonvacuity": "The identity permutation exists at every size and the natural atTop filter has an infinite positive tail. The source example at index three explicitly exhibits both repeated and differing cycle lengths.",
+        "preparer": "site-publication-e465119e2d8945d2edbcafb8c1e38015f9b1cd5d",
+        "reviewer": "site-review-AY7TARK7uNo-FlJXprm0odi9WSZrJ__RLGMPQ3tv4S0",
+        "source_sha256": "741c9076290cd9d3c64c937c1c907ffc0bd60096bab40af3fa11182a9c23840b",
+        "target_digest": "627c897b71beee662eb0db0a2d873cc0736e950981e3f8dac94df5f527f2e18a"
+      },
       "source": {
         "authors": [
           "Vaclav Kotesovec"
@@ -34,7 +58,7 @@
         "revision": "e465119e2d8945d2edbcafb8c1e38015f9b1cd5d",
         "sha256": "741c9076290cd9d3c64c937c1c907ffc0bd60096bab40af3fa11182a9c23840b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "627c897b71beee662eb0db0a2d873cc0736e950981e3f8dac94df5f527f2e18a"
     }
   }
