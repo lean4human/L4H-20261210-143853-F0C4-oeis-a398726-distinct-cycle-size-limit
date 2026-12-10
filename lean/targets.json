@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-143853-F0C4-oeis-a398726-distinct-cycle-size-limit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a nonnegative integer $n$, let $S_n$ be the set of permutations of $[n]=\\{1,\\ldots,n\\}$. For $\\sigma\\in S_n$, let $L(\\sigma)$ be the set of lengths of its disjoint cycles, including length $1$ when $\\sigma$ has a fixed point. Define\n\n$$a(n)=\\sum_{\\sigma\\in S_n}\\sum_{k\\in L(\\sigma)} k.$$\n\nEach length present in a permutation contributes its length once. Prove or disprove Kotesovec’s conjecture that $a(n)\\sim n\\,n!$ as $n\\to\\infty$, or equivalently\n\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{n\\,n!}=1.$$",
+          "title": "Kotesovec’s asymptotic conjecture for distinct cycle lengths of permutations (OEIS A398726)",
+          "value": "For a uniformly random permutation of $[n]$, the expected sum of its distinct cycle lengths is asymptotic to $n$."
+        },
+        "zh": {
+          "statement": "对非负整数 $n$，令 $S_n$ 为 $[n]=\\{1,\\ldots,n\\}$ 上所有排列的集合。对 $\\sigma\\in S_n$，令 $L(\\sigma)$ 为其不交环分解中出现的环长所成的集合。若 $\\sigma$ 有不动点，则 $1\\in L(\\sigma)$。定义\n\n$$a(n)=\\sum_{\\sigma\\in S_n}\\sum_{k\\in L(\\sigma)} k.$$\n\n对每个排列，每种出现的环长只按其长度计入一次。证明或否证 Kotesovec 的猜想，即当 $n\\to\\infty$ 时 $a(n)\\sim n\\,n!$，等价地\n\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{n\\,n!}=1.$$",
+          "title": "Kotesovec 关于排列的不同环长之和的渐近猜想（OEIS A398726）",
+          "value": "从 $[n]$ 上的排列中均匀随机选取一个，其不同环长之和的期望渐近等价于 $n$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vaclav Kotesovec"
+        ],
+        "locator": "A398726, FORMULA, the line “Conjecture: a(n) ~ n * n!.” signed by Vaclav Kotesovec and dated August 14, 2026. The sequence name, OFFSET and EXAMPLE specify the statistic.",
+        "path": "README.md",
+        "prior_credit": "Alois P. Heinz contributed the sequence. Vaclav Kotesovec posed the asymptotic conjecture. TrureTuring proves the full limit in D5.S0.Asymptotics.WeightedProbability.DistinctCycleSizeLimit.result at 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+        "revision": "e465119e2d8945d2edbcafb8c1e38015f9b1cd5d",
+        "sha256": "741c9076290cd9d3c64c937c1c907ffc0bd60096bab40af3fa11182a9c23840b"
+      },
+      "state": "preparing",
+      "target_digest": "627c897b71beee662eb0db0a2d873cc0736e950981e3f8dac94df5f527f2e18a"
+    }
+  }
 }
